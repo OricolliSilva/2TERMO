@@ -4,36 +4,37 @@ const path = require('node:path');
 const lista = path.join(__dirname, 'maquinas.json');
 
 function carregarDados() {
-    if(!fs.existsSync(lista))
-        return[];
+    if (!fs.existsSync(lista)) return [];
     const texto = fs.readFileSync(lista, 'utf-8');
-    if(!texto.trim()) return [];
+    if (!texto.trim()) return [];
     return JSON.parse(texto);
 }
+
 function salvarMaquinas(maquinas) {
     fs.writeFileSync(lista, JSON.stringify(maquinas, null, 2), 'utf-8');
 }
-// Script para exclusão de registros
+
 function removerMaquina(id) {
     const maquinas = carregarDados();
-    const indice = maquinas.findIndex((m) => m.id === id);
+    
+  
+    const indice = maquinas.findIndex((m) => m.id === id);  // acha a posicao da maquina na lista
 
-    if (indice === -1) {
-        console.warn(`[AVISO] Nenhuma maquina encontrada com o ID ${id}. Nada a ser removido`)  
+  
+    if (indice === -1) {  // se der -1 e porque nao achou nenhuma maquina com esse id
+        console.warn(`[AVISO] Nenhuma maquina encontrada com o ID ${id}. Nada a ser removido`);  
         return false;
     }
-    // Remove 1 item a partir do índice encontrado
+
     const [maquinaRemovida] = maquinas.splice(indice, 1);
 
-    salvarMaquinas(maquinas);
+    salvarMaquinas(maquinas); // salva a lista nova sem a maquina que foi apagada
     console.log(`[SUCESSO] Maquina '${maquinaRemovida.nome}' (ID: ${maquinaRemovida.id}) foi excluida`);
-    return true
-
+    return true;
 }
-// Teste
-console.log("Teste - Remover Maquina");
-removerMaquina(5); //Remove a maquina 5
-removerMaquina(999); //Tenta remover um ID inexistente
 
-// Remove um item a partir do índice encontrado
-const [maquinaRemovida] = MAQUINAS.SPLICE(INDICE,1);
+console.log("Teste - Remover Maquina");
+removerMaquina(5);   // apaga a maquina 5
+removerMaquina(999); // tenta apagar um id que nao existe
+
+// procura a posicao da maquina pelo id com o findIndex, usa o splice pra tirar ela da lista e pega os dados dela pra mostrar no aviso de sucesso, depois salva o arquivo atualizado sem aquele registro

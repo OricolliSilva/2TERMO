@@ -16,5 +16,11 @@
     "nome": "Prensa 50T",
     "setor": "Estamparia",
     "status": "operacional"
+  },
+  {
+    "id": 1,
+    "nome": "Torno",
+    "setor": "Usinagem",
+    "status": "operacional"
   }
 ]
