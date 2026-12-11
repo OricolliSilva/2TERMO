@@ -1,7 +1,7 @@
-const fs = require('node:fs');
-const path = require('node:path');
+const fs = require('node:fs'); //verificar a necessidade do node:
+const path = require('node:path'); //verificar a necessidade do node:
 
-// const { salvarMaquinas } = require('./aula4');
+const { salvarMaquinas } = require('./aula4');
 
 const lista = path.join(__dirname, 'maquinas.json');
 
